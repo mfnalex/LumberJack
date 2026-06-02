@@ -1,25 +1,34 @@
 main: de.jeff_media.lumberjack.LumberJack
 name: LumberJack
 version: ${project.version}
-api-version: "1.13"
+api-version: "1.21.11"
+folia-supported: true
 description: Better tree felling - tree gravity & fast leaves decay
 author: mfnalex
 prefix: LumberJack
 database: false
 website: https://www.mfnalex.de/
-softdepend:
-  - FarmLimiter
+softdepend: [PlaceholderAPI]
+
 commands:
   lumberjack:
     description: Toggle gravity for tree trunks
-    permission: lumberjack.use
-    aliases: [ treegravity,tg,gravity ]
+    aliases: [tg, treegravity, gravity]
+    usage: /<command> [reload|debug]
+
 permissions:
   lumberjack.use:
     description: Allows usage of the command /lumberjack
+    default: true
   lumberjack.force:
     description: Forces tree gravity to be enabled for this player
     default: false
   lumberjack.force.ignore:
     description: Ignores lumberjack.force permission. This permission exists so that players with a wildcard permission can still use the command /lumberjack
     default: false
+  lumberjack.debug:
+    description: Allows usage of the command /lumberjack debug
+    default: op
+  lumberjack.reload:
+    description: Allows usage of the command /lumberjack reload
+    default: op
